@@ -1,10 +1,24 @@
+
 # 🏥 Hospital Management System (HMS)
 
-\<p align="center">   \<strong>A Relational Database Design & Implementation Project\</strong> \</p>
+<p align="center">
+  <strong>A Relational Database Design & Implementation Project</strong>
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Language-SQL-0D9488?style=for-the-badge](https://img.shields.io/badge/Language-SQL-0D9488?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Project-Academic-64748B?style=for-the-badge](https://img.shields.io/badge/Project-Academic-64748B?style=for-the-badge)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Language-SQL-0D9488?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Project-Academic-64748B?style=for-the-badge" />
+</p>
 
-\<p align="center">   A centralized relational database designed to organize hospital operations, manage patient information, and maintain relationships between medical and administrative records. \</p>
+<p align="center">
+  A centralized relational database designed to organize hospital operations,
+  manage patient information, and maintain relationships between medical
+  and administrative records.
+</p>
+
+---
+
 
 ---
 
