@@ -83,8 +83,8 @@ The database is implemented using MySQL and consists of **11 relational tables**
 | ------------------------------ | -------------------------------------------------- |
 | People & Departments           | `patients`, `doctors`, `departments`               |
 | Appointments & Medical Records | `appointments`, `diagnoses`                        |
-| Medication & Prescriptions     | `medicines`, `prescriptions`, `prescription_items` |
-| Admissions & Billing           | `rooms`, `admissions`, `bills`                     |
+| Medication & Prescriptions     | `medicines`, `prescriptions`                       |
+| Admissions & Billing           | `rooms`, `admissions`, `bills`, `bill_item`        |
 
 ### Database Table Descriptions
 
