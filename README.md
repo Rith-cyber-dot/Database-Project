@@ -326,4 +326,18 @@ All sample patient information should be fictional and used for educational purp
 
 ---
 
-\<p align="center">   \<strong>Hospital Management System\</strong>   \<br/>   Database Design & Implementation Project   \<br/>   \<sub>Developed for educational purposes.\</sub> \</p>
+
+---
+
+<p align="center">
+  <strong>Hospital Management System (HMS)</strong>
+</p>
+
+<p align="center">
+  Database Design & Implementation Project
+</p>
+
+<p align="center">
+  <sub>Developed for educational purposes.</sub>
+</p>
+
