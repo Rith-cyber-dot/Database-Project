@@ -108,19 +108,106 @@ The following diagram illustrates the main relationships between the database ta
 
 ```mermaid
 erDiagram
-    DEPARTMENTS ||--o{ DOCTORS : employs
-    PATIENTS ||--o{ APPOINTMENTS : books
-    DOCTORS ||--o{ APPOINTMENTS : handles
-    APPOINTMENTS ||--o{ DIAGNOSES : produces
-    DIAGNOSES ||--o{ PRESCRIPTIONS : leads_to
-    PRESCRIPTIONS ||--o{ PRESCRIPTION_ITEMS : contains
-    MEDICINES ||--o{ PRESCRIPTION_ITEMS : included_in
-    PATIENTS ||--o{ ADMISSIONS : has
-    ROOMS ||--o{ ADMISSIONS : assigned_to
-    DOCTORS ||--o{ ADMISSIONS : supervises
-    PATIENTS ||--o{ BILLS : receives
-    APPOINTMENTS o|--o{ BILLS : billed_for
-    ADMISSIONS o|--o{ BILLS : billed_for
+    DEPARTMENT ||--o{ DOCTOR : employs
+    PATIENT ||--o{ APPOINTMENT : books
+    DOCTOR ||--o{ APPOINTMENT : handles
+    APPOINTMENT ||--o| DIAGNOSIS : results_in
+    DOCTOR ||--o{ DIAGNOSIS : records
+    DIAGNOSIS ||--o{ PRESCRIPTION : has
+    DOCTOR ||--o{ PRESCRIPTION : writes
+    MEDICINE ||--o{ PRESCRIPTION : listed_in
+    PATIENT ||--o{ ADMISSION : has
+    DOCTOR ||--o{ ADMISSION : manages
+    ROOM ||--o{ ADMISSION : hosts
+    PATIENT ||--o{ BILLING : receives
+    BILLING ||--|{ BILL_ITEM : contains
+    APPOINTMENT |o--o{ BILL_ITEM : charged_in
+    ADMISSION |o--o{ BILL_ITEM : charged_in
+    PRESCRIPTION |o--o{ BILL_ITEM : charged_in
+ 
+    DEPARTMENT {
+        int dept_ID PK
+        string dept_name
+        string dept_location
+        string dept_phoneNumber
+    }
+    DOCTOR {
+        int doctor_ID PK
+        string doctor_name
+        string specialization
+        string phone_number
+        string email
+        int dept_ID FK
+    }
+    PATIENT {
+        int patient_ID PK
+        string patient_name
+        string gender
+        date date_of_birth
+        string phone_number
+        string address
+        string blood_type
+    }
+    APPOINTMENT {
+        int appointment_ID PK
+        time appoint_time
+        date appoint_date
+        int doctor_ID FK
+        int patient_ID FK
+        string status
+    }
+    DIAGNOSIS {
+        int diagnosis_ID PK
+        string diagnosis
+        text notes
+        date diagnosis_date
+        int appointment_ID FK
+        int doctor_ID FK
+    }
+    MEDICINE {
+        int medicine_ID PK
+        string name
+        decimal unit_price
+        int stock_qty
+    }
+    PRESCRIPTION {
+        int prescription_ID PK
+        int diagnosis_ID FK
+        int medicine_ID FK
+        int doctor_ID FK
+        int duration
+        string dose
+    }
+    ROOM {
+        int room_ID PK
+        string room_number
+        string room_type
+        int bed_count
+    }
+    ADMISSION {
+        int admission_ID PK
+        int patient_ID FK
+        int room_ID FK
+        int doctor_ID FK
+        date admit_date
+        date discharge_date
+        decimal daily_rate
+    }
+    BILLING {
+        int bill_ID PK
+        int patient_ID FK
+        date bill_date
+        string payment_status
+    }
+    BILL_ITEM {
+        int bill_item_ID PK
+        int bill_ID FK
+        int appointment_ID FK
+        int admission_ID FK
+        int prescription_ID FK
+        decimal unit_price
+        int quantity
+    }
 ```
 
 ### Key Relationships
@@ -327,17 +414,9 @@ All sample patient information should be fictional and used for educational purp
 ---
 
 
----
+**🏥 Hospital Management System (HMS)**
 
-<p align="center">
-  <strong>Hospital Management System (HMS)</strong>
-</p>
+*Database Design & Implementation Project*
 
-<p align="center">
-  Database Design & Implementation Project
-</p>
-
-<p align="center">
-  <sub>Developed for educational purposes.</sub>
-</p>
+Developed for educational purposes.
 
