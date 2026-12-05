@@ -1,127 +1,201 @@
-# Hospital Management System (HMS)
+# 🏥 Hospital Management System (HMS)
 
-A relational database project designed to manage hospital operations, including patient registration, doctor appointments, diagnoses, prescriptions, hospital admissions, and billing.
+\<p align="center">   \<strong>A Relational Database Design & Implementation Project\</strong> \</p>
 
-## 1. Project Overview
+\<p align="center">   \<img src="[https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Language-SQL-0D9488?style=for-the-badge](https://img.shields.io/badge/Language-SQL-0D9488?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Project-Academic-64748B?style=for-the-badge](https://img.shields.io/badge/Project-Academic-64748B?style=for-the-badge)" /> \</p>
 
-The **Hospital Management System (HMS)** is a database project developed to organize and manage hospital information in one centralized system.
+\<p align="center">   A centralized relational database designed to organize hospital operations, manage patient information, and maintain relationships between medical and administrative records. \</p>
 
-In traditional hospital workflows, patient records, appointments, prescriptions, and billing information may be stored separately. This can lead to inconsistent data, disconnected records, and inefficient information retrieval.
+---
 
-This project uses a relational database to connect these records, maintain data consistency, and support hospital operations through structured SQL queries.
+## 📖 Table of Contents
 
-**Main objective:** Follow a patient's journey from registration to treatment, admission (if necessary), and payment while keeping related information connected and consistent.
+- [Project Overview](#-project-overview)
+- [Project Objectives](#-project-objectives)
+- [System Users](#-system-users)
+- [Database Architecture](#-database-architecture)
+- [Entity Relationship Diagram](#-entity-relationship-diagram)
+- [Database Design Highlights](#-database-design-highlights)
+- [Hospital Workflow](#-hospital-workflow)
+- [Technologies](#-technologies)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [Project Requirements](#-project-requirements)
+- [Development Status](#-development-status)
+- [Project Scope](#-project-scope)
 
-## 2. Project Objectives
+---
+
+## 📌 Project Overview
+
+The **Hospital Management System (HMS)** is a relational database project developed using MySQL to organize and manage hospital information through a centralized database.
+
+Hospital operations involve interconnected information such as patient profiles, doctors, appointments, diagnoses, prescriptions, medicines, admissions, rooms, and billing records.
+
+Managing these records separately can lead to duplicated information, inconsistent data, and inefficient information retrieval.
+
+This project addresses these challenges through a structured relational database that connects hospital operations using primary keys, foreign keys, and integrity constraints.
+
+**Main Objective:** Build a structured database that supports the patient's journey from registration and consultation to treatment, admission, and payment.
+
+## 🎯 Project Objectives
 
 - Centralize hospital information in a relational database.
 - Maintain accurate patient and doctor records.
-- Manage appointments and prevent doctor double-booking.
-- Record diagnoses and prescribed medicines.
+- Organize appointments and scheduling information.
+- Record diagnoses and prescription details.
+- Manage medicine information and stock quantities.
 - Track hospital rooms and patient admissions.
-- Manage billing and payment statuses.
-- Support efficient data retrieval through SQL queries.
+- Maintain billing records and payment statuses.
+- Enforce data integrity through relational constraints.
+- Support efficient information retrieval using SQL.
 
-## 3. System Users
+## 👥 System Users
 
-The system considers six main user roles:
+| User Role     | Responsibilities                                   |
+| ------------- | -------------------------------------------------- |
+| Receptionist  | Patient registration, appointments, and admissions |
+| Doctor        | Patient consultation, diagnoses, and prescriptions |
+| Nurse         | Patient admissions and room monitoring             |
+| Pharmacist    | Medicine information and prescription processing   |
+| Billing Clerk | Billing and payment records                        |
+| Administrator | Departments, doctors, and hospital information     |
 
-| User | Responsibilities |
-|---|---|
-| Receptionist | Register patients, manage appointments, and handle admissions. |
-| Doctor | View patient history, record diagnoses, and prescribe medicines. |
-| Nurse | Check room availability and monitor admissions. |
-| Pharmacist | View prescriptions and manage medicine stock. |
-| Billing Clerk | Generate bills and update payment records. |
-| Administrator | Manage departments, doctors, and hospital information. |
+## 🗄️ Database Architecture
 
-## 4. Database Structure
+The database is implemented using MySQL and consists of **11 relational tables**, organized into four functional areas.
 
-The database consists of **10 main entities (tables)** organized into three functional areas.
+| Functional Area                | Tables                                             |
+| ------------------------------ | -------------------------------------------------- |
+| People & Departments           | `patients`, `doctors`, `departments`               |
+| Appointments & Medical Records | `appointments`, `diagnoses`                        |
+| Medication & Prescriptions     | `medicines`, `prescriptions`, `prescription_items` |
+| Admissions & Billing           | `rooms`, `admissions`, `bills`                     |
 
-### 4.1 People and Departments
+### Database Table Descriptions
 
-| Entity | Description |
-|---|---|
-| Patient | Stores patient information and personal details. |
-| Department | Organizes doctors according to their specialties. |
-| Doctor | Stores doctor information and department assignments. |
+| Table                | Purpose                                                    |
+| -------------------- | ---------------------------------------------------------- |
+| `departments`        | Stores hospital department information.                    |
+| `doctors`            | Stores doctors and their department assignments.           |
+| `patients`           | Stores patient profiles and personal information.          |
+| `appointments`       | Records patient appointments and scheduling details.       |
+| `diagnoses`          | Stores diagnoses associated with appointments.             |
+| `medicines`          | Maintains medicine information, prices, and stock.         |
+| `prescriptions`      | Connects diagnoses with prescription records.              |
+| `prescription_items` | Stores individual prescribed medicines and dosage details. |
+| `rooms`              | Stores room types, capacity, and daily rates.              |
+| `admissions`         | Records patient stays and room assignments.                |
+| `bills`              | Stores patient billing information and payment statuses.   |
 
-### 4.2 Treatment and Medication
+## 🔗 Entity Relationship Diagram
 
-| Entity | Description |
-|---|---|
-| Appointment | Records visits between patients and doctors. |
-| Diagnosis | Stores medical findings associated with appointments. |
-| Medicine | Maintains the hospital's medicine catalog and stock. |
-| Prescription | Connects diagnoses with prescribed medicines, including dosage and duration. |
+The following diagram illustrates the main relationships between the database tables.
 
-### 4.3 Admission and Billing
+```mermaid
+erDiagram
+    DEPARTMENTS ||--o{ DOCTORS : employs
+    PATIENTS ||--o{ APPOINTMENTS : books
+    DOCTORS ||--o{ APPOINTMENTS : handles
+    APPOINTMENTS ||--o{ DIAGNOSES : produces
+    DIAGNOSES ||--o{ PRESCRIPTIONS : leads_to
+    PRESCRIPTIONS ||--o{ PRESCRIPTION_ITEMS : contains
+    MEDICINES ||--o{ PRESCRIPTION_ITEMS : included_in
+    PATIENTS ||--o{ ADMISSIONS : has
+    ROOMS ||--o{ ADMISSIONS : assigned_to
+    DOCTORS ||--o{ ADMISSIONS : supervises
+    PATIENTS ||--o{ BILLS : receives
+    APPOINTMENTS o|--o{ BILLS : billed_for
+    ADMISSIONS o|--o{ BILLS : billed_for
+```
 
-| Entity | Description |
-|---|---|
-| Room | Stores hospital room information, capacity, and room type. |
-| Admission | Records patient stays, room assignments, and discharge dates. |
-| Billing | Stores patient charges and payment information. |
+### Key Relationships
 
-## 5. Entity Relationships
+- One department can employ multiple doctors.
+- One patient can book multiple appointments.
+- One doctor can handle multiple appointments.
+- One appointment can have multiple diagnoses.
+- One diagnosis can have multiple prescriptions.
+- One prescription can contain multiple prescription items.
+- One medicine can appear in multiple prescription items.
+- One patient can have multiple admissions over time.
+- One room can be assigned to multiple admissions over time.
+- One patient can have multiple billing records.
 
-The database uses primary keys (PK) and foreign keys (FK) to maintain relationships between entities.
+The `prescription_items` table resolves the many-to-many relationship between prescriptions and medicines.
 
-Key relationships include:
+## ⚙️ Database Design Highlights
 
-- One Department has many Doctors.
-- One Patient can have many Appointments.
-- One Doctor can handle many Appointments.
-- One Appointment has at most one Diagnosis.
-- One Diagnosis can have multiple Prescriptions.
-- One Medicine can appear in multiple Prescriptions.
-- One Patient can have multiple Admissions.
-- One Room can have multiple Admissions over time.
-- One Patient can have multiple Billing records.
+The database implementation applies several SQL features to maintain data integrity and consistency.
 
-**Many-to-many relationship:** Diagnosis and Medicine are connected through the Prescription junction table.
+| SQL Feature         | Application                                            |
+| ------------------- | ------------------------------------------------------ |
+| Primary Keys        | Unique identification of records                       |
+| Foreign Keys        | Relationships between tables                           |
+| AUTO_INCREMENT      | Automatic identifier generation                        |
+| UNIQUE              | Prevents duplicate values                              |
+| NOT NULL            | Ensures required information                           |
+| DEFAULT             | Provides predefined values                             |
+| ENUM                | Restricts values to predefined categories              |
+| CHECK               | Validates data conditions                              |
+| TIMESTAMP           | Tracks record creation and updates                     |
+| Generated Columns   | Automatically calculates values based on other columns |
+| Referential Actions | Controls related record updates and deletions          |
 
-## 6. Hospital Workflow
+### Important Database Constraints
 
-The system follows two main patient journeys.
+Some notable implementation decisions include:
+
+- Appointment end times must be later than start times.
+- Unique constraints prevent matching active appointment start-time slots for the same doctor or patient.
+- Cancelled and no-show appointments release their reserved slots through a generated column.
+- A patient can have only one open admission at a time.
+- Discharge dates cannot precede admission dates.
+- Medicine prices and billing amounts cannot be negative.
+- Prescription quantities must be greater than zero.
+- Prescription items are deleted when their parent prescription is deleted.
+
+## 🔄 Hospital Workflow
 
 ### Outpatient Workflow
 
-1. Patient registration
-2. Appointment booking
-3. Doctor consultation
-4. Diagnosis recording
-5. Medicine prescription
-6. Pharmacy processing
-7. Billing and payment
+1. Patient registration.
+2. Appointment scheduling.
+3. Doctor consultation.
+4. Diagnosis recording.
+5. Prescription creation.
+6. Medicine dispensing.
+7. Billing and payment.
 
 ### Inpatient Workflow
 
-When a patient requires further treatment or observation:
+1. Patient admission.
+2. Room assignment.
+3. Medical treatment and observation.
+4. Discharge recording.
+5. Final billing and payment.
 
-1. Patient admission
-2. Room assignment
-3. Medical care and treatment
-4. Discharge recording
-5. Final billing and payment
+## 🛠️ Technologies
 
-## 7. Technologies
+| Technology      | Purpose                               |
+| --------------- | ------------------------------------- |
+| MySQL           | Relational database management        |
+| SQL             | Database definition and manipulation  |
+| ERDPlus         | ERD and relational model design       |
+| Git             | Version control                       |
+| GitHub          | Source code hosting and collaboration |
+| MySQL Workbench | Database development and execution    |
 
-| Technology | Purpose |
-|---|---|
-| MySQL | Relational database management system |
-| SQL | Database creation, manipulation, and querying |
-| ERDPlus | Entity Relationship Diagram and Relational Model design |
-| Git & GitHub | Version control and project collaboration |
-
-## 8. Project Structure
+## 📂 Project Structure
 
 ```text
 Database-Project/
 │
 ├── DDL & DML/
-│   └── SQL (DDL).sql
+│   ├── ddl01.sql (first draft)
+│   └── SQL (DDL).sql (second draft)
+|   └── hsopital_ddl.sql (current DDL)
+|   └── HMS.sql (DML)
 │
 ├── ERD and RM/
 │   ├── ERD.erdplus
@@ -142,76 +216,100 @@ Database-Project/
 └── README.md
 ```
 
-## 9. Database Setup
+## 🚀 Installation and Setup
 
-**Prerequisite:** MySQL Server and a MySQL client such as MySQL Workbench.
+### Prerequisites
 
-### Step 1: Clone the repository
+- MySQL Server 8.0 or a compatible version.
+- MySQL Workbench or another MySQL client.
+- Git installed on your computer.
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Rith-cyber-dot/Database-Project.git
 ```
 
-### Step 2: Open the project
+### 2. Navigate to the Project
 
-Open the downloaded project directory.
+```bash
+cd Database-Project
+```
 
-### Step 3: Open the SQL script
+### 3. Open the Main DDL File
 
 Navigate to:
 
 ```text
-DDL & DML/SQL (DDL).sql
+DDL & DML/ddl01.sql
 ```
 
-Open the file in MySQL Workbench.
+Open this file in MySQL Workbench.
 
-### Step 4: Review and execute
+### 4. Execute the SQL Script
 
-Review the SQL script before execution.
+Execute the script to create the database and its 11 tables.
 
-**Important:** The current DDL is an initial draft generated from ERDPlus. Some data types, attributes, and constraints still require correction. It should not yet be considered the finalized database implementation.
+The database name is:
 
-The DML implementation and sample data are also part of the planned development work.
+```sql
+hospital_management_system
+```
 
-## 10. Project Requirements and Deliverables
+### 5. Verify the Database
+
+```sql
+USE hospital_management_system;
+
+SHOW TABLES;
+```
+
+The output should display the 11 created tables.
+
+**Note:** Review the SQL script before execution. Running it again without removing the existing database may result in errors because the current script uses `CREATE DATABASE` without `IF NOT EXISTS`.
+
+## 📋 Project Requirements
 
 The project targets the following academic requirements:
 
-- At least 8 database tables.
-- At least 25 records in each table.
-- Primary keys and foreign keys.
-- Appropriate data types and integrity constraints.
-- INSERT, UPDATE, and DELETE operations.
-- 5–8 meaningful SELECT queries.
-- Database implementation screenshots.
-- Project documentation and English presentation slides.
+| Requirement     | Description                                 |
+| --------------- | ------------------------------------------- |
+| Database Design | ERD and Relational Model                    |
+| Database Tables | At least 8 tables                           |
+| Sample Data     | At least 25 records per table               |
+| Data Integrity  | Primary keys, foreign keys, and constraints |
+| DML Operations  | INSERT, UPDATE, and DELETE                  |
+| Data Retrieval  | 5–8 meaningful SELECT queries               |
+| Testing         | Database implementation and validation      |
+| Documentation   | Technical documentation and presentation    |
 
-## 11. Development Status
+## 📈 Development Status
 
-| Component | Status |
-|---|---|
-| Requirement Analysis | Completed |
-| Entity Relationship Diagram | Initial design completed |
-| Relational Model | Initial design completed |
-| DDL Implementation | In progress |
-| DML and Sample Data | Pending |
-| SELECT Queries | Pending |
-| Testing and Validation | Pending |
-| Final Report | Pending |
-| Presentation Slides | Pending |
+| Component                   | Status                           |
+| --------------------------- | -------------------------------- |
+| Requirement Analysis        | Completed                        |
+| Entity Relationship Diagram | Initial design completed         |
+| Relational Model            | Initial design completed         |
+| DDL Implementation          | Revised implementation available |
+| DML and Sample Data         | To be verified                   |
+| SELECT Queries              | To be verified                   |
+| Testing and Validation      | To be verified                   |
+| Final Documentation         | In progress                      |
 
-## 12. Project Scope
+*Update this table as development progresses.*
 
-This project focuses on the database design and SQL implementation of a simplified Hospital Management System.
+## 🎓 Project Scope
 
-It is an academic database project, not a complete production hospital application. Advanced features such as insurance processing, laboratory management, and user-interface development are outside the current scope.
+This project focuses on relational database design, SQL implementation, and data management for a simplified Hospital Management System.
 
-All sample patient information should be fictional.
+It demonstrates how relational databases can organize interconnected hospital information while maintaining data integrity and supporting common operational workflows.
+
+This is an academic database project rather than a complete production-ready hospital application.
+
+Advanced features such as insurance processing, laboratory management, authentication, and graphical user interfaces are outside the current scope.
+
+All sample patient information should be fictional and used for educational purposes only.
 
 ---
 
-**Project:** Hospital Management System  
-**Category:** Database Design and Analysis  
-**Database:** MySQL  
-**Repository:** [GitHub - Database Project](https://github.com/Rith-cyber-dot/Database-Project)
+\<p align="center">   \<strong>Hospital Management System\</strong>   \<br/>   Database Design & Implementation Project   \<br/>   \<sub>Developed for educational purposes.\</sub> \</p>
