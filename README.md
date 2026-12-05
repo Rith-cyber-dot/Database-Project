@@ -97,10 +97,10 @@ The database is implemented using MySQL and consists of **11 relational tables**
 | `diagnoses`          | Stores diagnoses associated with appointments.             |
 | `medicines`          | Maintains medicine information, prices, and stock.         |
 | `prescriptions`      | Connects diagnoses with prescription records.              |
-| `prescription_items` | Stores individual prescribed medicines and dosage details. |
 | `rooms`              | Stores room types, capacity, and daily rates.              |
 | `admissions`         | Records patient stays and room assignments.                |
 | `bills`              | Stores patient billing information and payment statuses.   |
+| `bill_item`          | A service charge (Consultation, Staying, Medicine)         |   
 
 ## 🔗 Entity Relationship Diagram
 
